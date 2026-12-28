@@ -1,0 +1,36 @@
+:root{--fd-gap:12px;--fd-r:18px;--fd-gold:#e2b354;--fd-serif:"Noto Serif","Playfair Display",Georgia,serif}
+#fd60Hero,#fd60Cuts{display:none}
+html:not(.min) #fd60Hero:not([hidden]){display:flex;align-items:flex-end;height:min(300px,38vh);margin:0 calc(50% - 50vw) 4px;padding:0 20px 8px;
+ background:linear-gradient(transparent 45%,var(--fd8-black,#0d0a09)),var(--fd-hero) center 25%/cover}
+#fd60Hero span{color:var(--fd-gold);font:600 14px/1.3 var(--fd-serif);text-shadow:0 1px 6px #000}
+html:not(.min) #stk2{display:none!important}
+html:not(.min) main h1,html:not(.min) main h2{font-family:var(--fd-serif)}
+html:not(.min) main header.top{padding-top:0;margin-top:0}
+html:not(.min) .hero51{background-image:none!important}
+html:not(.min):not(.stk) main .meals,html:not(.min):not(.stk) .hero51{border:1px solid #e2b35455;border-radius:var(--fd-r);overflow:hidden}
+html:not(.min):not(.stk) .hero51::before,html:not(.min):not(.stk) #secWork>#planBox:not(:empty)::before,html:not(.min):not(.stk) #secFood .meals:first-of-type::before{
+ content:"";display:block;height:110px;margin-bottom:var(--fd-gap);border-radius:12px;background:linear-gradient(90deg,#1f1615 8%,transparent 70%),var(--fd-card) center 30%/cover}
+html:not(.min) main [data-act].btn.primary,html:not(.min) .hero51 .btn{background:var(--fd-gold);color:#14100a;font-family:var(--fd-serif)}
+html.stk main .meals:not(#meals):not(#planBox),html.stk main .hero51{--surface:#f3ecda;--ink:#1c1712;--muted:#5a5045;--line:#c9bda3;--accent:#8e2929;--gold:#8e2929;
+ background:#f3ecda!important;color:var(--ink);border-radius:8px;box-shadow:4px 5px 0 #0008}
+html.stk main .meals:not(#meals):not(#planBox) :is(h2,h3,b,span,small,div,p,label),html.stk main .hero51 :is(h2,span,div){color:inherit}
+html.stk .hero51 .btn{background:#b2202b;color:#fff}
+html.stk #fd60Cuts:not([hidden]){display:flex;justify-content:flex-end;gap:16px;margin:20px 8px}
+#fd60Cuts img{width:96px;height:140px;object-fit:cover;border:5px solid #fff;transform:rotate(-5deg);box-shadow:0 6px 14px #0008}
+#fd60Cuts img+img{transform:rotate(6deg)}
+nav.tabs#tabs.tabs .tb span{font-size:14px!important}
+nav.tabs#tabs.tabs .tb svg{width:24px!important;height:24px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* коллаж по краям заменён одним артом; текст на картах */
+html:not(.min) body>div.stk{display:none!important}
+html:not(.min) main.wrap{padding-top:0!important}
+html:not(.min) #fd60Hero:not([hidden]){height:min(240px,30vh)}
+html.stk .hero51 :is(.k51,h2,.row51,.row51 span){color:#1c1712!important;text-shadow:none!important}
+/* мелкий текст от 14 px */
+.week .dn,.stat span,#status.status,.fd-pin,.rn-w i{font-size:14px!important}
+/* фоновые стикеры по краям (рисуются псевдоэлементами) */
+html:not(.min) body::before,html:not(.min) body::after{background-image:none!important}
+.set-head span,.set .tg,.fd59-foot,.fd59-foot *,#body summary,#body label{font-size:14px!important}
+/* наклейки по краям и поверх текста */
+html:not(.min) i.st.k:not(#journal i),html:not(.min) .fd-pin{display:none!important}
+html:not(.min) .fd-card h3{color:var(--fd-gold)!important}

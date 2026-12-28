@@ -1,0 +1,10 @@
+const a=require('assert'),s=require('fs').readFileSync(__dirname+'/assets/index.html','utf8');
+const P=new Function(s.slice(s.indexOf('var DAY_RE'),s.indexOf('/* ---------- умный разбор'))+';return parsePlan')();
+let r=P('Пн: жим лежа 3х10, присед 4 по 8 тяжело\nсреда - подтягивания 5 подходов, бег 20 минут');
+a.deepStrictEqual(r.d1.map(x=>[x.n,x.ps,x.pr,x.nt]),[['Жим лежа',3,'10',undefined],['Присед',4,'8','тяжело']]);
+a.deepStrictEqual(r.d3.map(x=>[x.n,x.ps,x.a,x.min]),[['Подтягивания',5,undefined,undefined],['бег',undefined,1,20]]);
+r=P('День 1\n1. Жим 60 кг 5x5\n2) Бабочка три подхода по 12 повторений\nДень 2\n3х15 отжимания');
+a.deepStrictEqual(r.d1.map(x=>[x.n,x.ps,x.pr,x.nt]),[['Жим',5,'5','60 кг'],['Бабочка',3,'12',undefined]]);a.strictEqual(r.d3[0].n,'Отжимания');
+r=P('планка 3 по 60 сек; тяга блока (на силу)',5);a.deepStrictEqual([r.d5[0].pu,r.d5[1].n,r.d5[1].nt],['сек','Тяга блока','на силу']);
+r=P('понедельник и четверг\nгрудь и трицепс\n• Жим лёжа 4×8-10');a.strictEqual(r.d4[0].pr,'8-10');a.strictEqual(r.d1.length,1);
+console.log('ok');

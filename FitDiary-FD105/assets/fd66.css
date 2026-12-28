@@ -1,0 +1,92 @@
+/* FD66: слой оформления. Чтобы откатить, убрать <link> на этот файл в index.html */
+:root{--r-card:20px;--r-ctl:14px;--display:"Oranienbaum","Playfair Display",Georgia,serif}
+html.min{--display:inherit}
+body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body :focus-visible{outline:2px solid var(--gold,var(--accent));outline-offset:2px}
+body .wrap{padding-inline:18px}
+
+/* шапка дня: дата главная, подпись тихая */
+body header.top{align-items:center;margin-block:22px 14px}
+body header.top .eyebrow{font:500 13px/1.3 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);margin-bottom:4px}
+body header.top h1,body header.top h2{font-family:var(--display);font-size:clamp(23px,6.6vw,28px);line-height:1.1}
+body header.top button{width:44px;height:44px;border-radius:50%;padding:0}
+
+/* разделы: все четыре видны целиком */
+body #secnav.secnav{gap:2px;padding:4px;border-radius:var(--r-card)}
+body #secnav .secnav-item{flex:1 1 auto!important;min-width:0}
+body #secnav .secnav-item>button{width:100%!important;min-height:44px;padding:0 9px 0 3px!important;font-size:clamp(11px,3.1vw,13.5px);white-space:nowrap;border-radius:16px}
+body #secnav .sec-pin{top:3px!important;right:-1px!important;width:12px;height:12px;min-height:0;padding:0;font-size:10px;line-height:1}
+
+/* карточки, кнопки, поля */
+body .hero51,body .mw-card,body .pcard,body #fd61Open{border-radius:var(--r-card)}
+body .hero51{padding:20px}
+body .btn{min-height:48px;border-radius:var(--r-ctl);transition:transform .12s,background-color .2s}
+body .btn:active{transform:scale(.98)}
+body input:not([type=checkbox]):not([type=radio]):not([type=range]),body select,body textarea{min-height:48px;border-radius:var(--r-ctl);font-size:16px}
+body .sec h2{font-family:var(--display);letter-spacing:0}
+
+/* светлая тема: без коричневых пятен */
+html.min:not(.dk) body #fd61Open{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px #1013110d}
+html.min:not(.dk) body #fd61Open :is(span,b,small){color:var(--ink)}
+html.min:not(.dk) body .mw-card{background:linear-gradient(150deg,#183b30,#1f5546)!important}
+html.min:not(.dk) body .mw-card .mw-ring>div{background:#1b473a!important}
+
+/* нижнее меню: ровный ритм, одна метка активной вкладки */
+body .tb{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:600;background:transparent!important;box-shadow:none!important;min-height:56px}
+
+@media (prefers-reduced-motion:reduce){body .btn{transition:none}}
+
+/* ── Галерея: парящее меню, карточки, акценты ── */
+body #tabs.tabs{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto!important;border:1px solid var(--line)!important;border-radius:28px!important;padding:6px!important;background:color-mix(in srgb,var(--surface) 82%,transparent)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 36px #0005}
+body #tabs .tb{border:0!important;border-radius:22px!important;transition:background-color .25s,color .25s}
+body #tabs .tb.on,body #tabs .tb[aria-selected=true]{background:var(--accent-soft)!important}
+body #tabs .tb::before,body #tabs .tb::after{display:none!important}
+body{padding-bottom:104px!important}
+body .wrap h2,body .wrap h3{font-family:var(--display);letter-spacing:0;text-wrap:balance}
+body .wrap h2{font-size:25px;line-height:1.15}
+html:not(.min) body :is(.hero51,.pcard,.energy,.md-card,#fd61Open){border:1px solid #d8ab5540;background-image:linear-gradient(160deg,#d8ab5514,transparent 55%);box-shadow:0 18px 40px #0006,inset 0 1px 0 #fff1}
+html:not(.min) body .btn.primary{background:linear-gradient(135deg,#f0cb7a,#c99440)!important;color:#1a1209!important;border:0!important;box-shadow:0 8px 22px #d8ab5540}
+html.min body :is(.pcard,.energy,.md-card){border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 10px 28px #10131110}
+body .energy,body .pcard,body .md-card{border-radius:var(--r-card);padding:18px}
+body .hero51 img{border-radius:120px 120px 16px 16px;height:170px;width:100%;object-fit:cover}
+/* удаление аккаунта свёрнуто, пока не нажмут на заголовок */
+#fd64del>b{display:block;cursor:pointer;color:var(--muted);min-height:24px}
+#fd64del>b::after{content:" ▾"}
+#fd64del:not(.open)>:not(b){display:none!important}
+body #tabs.tabs{left:6px!important;right:6px!important;padding:5px 2px!important}
+body #tabs .tb{font-size:10.5px!important;padding-inline:0!important;letter-spacing:-.01em;min-width:0}
+body .wrap h3{margin-top:22px}
+body #cBub{bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}
+
+/* FD68: отклик на нажатие, ровные цифры, выполненный подход */
+button:not(:disabled):active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.set input{font-variant-numeric:tabular-nums}
+.set.is-done input{opacity:.7}
+
+/* FD69: на экране первого выбора не показываем настройки и удаление аккаунта */
+#settings:has(>[data-act="forkself"])>:is(#fd64del,#fdGuideBtn,.energy,div:not([data-act]),section){display:none!important}
+#tabs .tb{min-width:0;padding-left:0;padding-right:0;font-size:11px;letter-spacing:0}
+#tabs .tb,#tabs .tb *{font-size:10.5px!important;letter-spacing:-.01em!important}
+.set-head span{font-size:10px!important;letter-spacing:-.02em!important;white-space:nowrap;overflow:visible!important;text-overflow:clip}
+#tabs .tb,#tabs .tb *{overflow:visible!important;text-overflow:clip!important}
+html:root body #tabs#tabs#tabs .tb.tb,html:root body #tabs#tabs#tabs .tb.tb *{font-size:10.5px!important;letter-spacing:-.02em!important}
+@media (max-width:340px){main button:not(.mq){white-space:normal!important;height:auto;overflow-wrap:anywhere;line-height:1.25}}
+#fdf .fdf-share{display:flex;gap:10px;font-size:13px;opacity:.8}#fdf{margin:14px 0}#fdf input:not([type=checkbox]){width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin:6px 0;padding:0 12px;border-radius:12px;border:1px solid #8886;background:transparent;color:inherit}
+#fdf .fdf-row{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 4px;background:none;border:0;border-bottom:1px solid #8884;color:inherit;font:inherit}
+#fdf .fdf-row small{opacity:.7;white-space:nowrap}#fdf .btn{margin:8px 8px 0 0}
+/* FD74 */
+#secnav#secnav{display:flex!important;overflow-x:auto!important;scrollbar-width:none}
+#secnav#secnav .secnav-item{flex:1 0 auto!important;min-width:max-content!important}
+#secnav#secnav .secnav-item>button{width:100%!important;white-space:nowrap;overflow:visible!important;padding:0 24px 0 12px!important;font-size:14px}
+img.av{border-radius:50%!important;object-fit:cover!important;clip-path:circle(50%);box-sizing:border-box}
+#fdCoachFab img.av{width:30px!important;height:30px!important;flex:none}
+.done-card .dc{margin-top:14px;border:1px solid #d8a94a33;border-radius:16px;padding:12px 14px;background:#ffffff08;text-align:left}
+.done-card .dc h3{display:flex;align-items:center;gap:8px;margin:0;font-size:16px}
+.done-card .dc h3 i{font-style:normal}.done-card .dc h3 em{margin-left:auto;font-style:normal;color:#e0ae55;white-space:nowrap}
+.done-card .dc ul{list-style:none;margin:6px 0 0;padding:0}
+.done-card .dc li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #8883;font-size:14px;line-height:1.35}
+.done-card .dc li span{min-width:0;overflow-wrap:anywhere}.done-card .dc li b{white-space:nowrap;font-weight:600;opacity:.85}
+#fdGuideView{position:fixed;inset:0;z-index:2000;background:#120e0c;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+#fdGuideView button{min-height:48px;border:0;background:#1c1614;color:#efe6d5;font:inherit;text-align:left;padding:0 18px}
+#fdGuideView iframe{flex:1;border:0;width:100%}
